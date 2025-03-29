@@ -9,44 +9,47 @@ import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.RollerSubsystem;
 
 public class SimpleCoralAuto extends Command {
-    private DriveSubsystem m_drive;
-    private RollerSubsystem m_roller;
-    private ArmSubsystem m_arm;
-    private Timer timer;
-    private double drive_seconds = 4.5; // 4.5 seconds
-    private double exjest_seconds = 5.25; // 0.15 seconds
-    private double armOutSeconds = 5.4; // 1 second
-    private double armInSeconds = 6; // 0.6 seconds
+  private DriveSubsystem m_drive;
+  private RollerSubsystem m_roller;
+  private ArmSubsystem m_arm;
+  private Timer timer;
+  private double drive_seconds = 4.5; // 4.5 seconds
+  private double exjest_seconds = 5.25; // 0.75 seconds
+  private double armOutSeconds = 5.26; // 1 second
+  private double armInSeconds = 6.1; // 0.6 seconds
+  private double finalTime = 6.8;
 
-    /**
-     * This auto will have the robot drive forwards, stop, then drop the coral into L1
-     * 
-     * There are many ways to write autos, this style will work well for most simple
-     * auto routines. For more advanced routines you may want a different structure and 
-     * to use more sensors.
-     * 
-     * Here we use two timer gates, after the robot has finished driving for the first 3.25 
-     * seconds, it will exjest the coral for 4.5-3.25 = 1.25 seconds.
-     * 
-     * 
-     * @param drive
-     * @param roller
-     * @param arm
-     */
-    public SimpleCoralAuto(DriveSubsystem drive, RollerSubsystem roller, ArmSubsystem arm)
-    {
-        m_drive = drive;
-        m_roller = roller;
-        m_arm = arm;
-        
-        timer = new Timer();
+  /**
+   * This auto will have the robot drive forwards, stop, then drop the coral into
+   * L1
+   * 
+   * There are many ways to write autos, this style will work well for most simple
+   * auto routines. For more advanced routines you may want a different structure
+   * and
+   * to use more sensors.
+   * 
+   * Here we use two timer gates, after the robot has finished driving for the
+   * first 3.25
+   * seconds, it will exjest the coral for 4.5-3.25 = 1.25 seconds.
+   * 
+   * 
+   * @param drive
+   * @param roller
+   * @param arm
+   */
+  public SimpleCoralAuto(DriveSubsystem drive, RollerSubsystem roller, ArmSubsystem arm) {
+    m_drive = drive;
+    m_roller = roller;
+    m_arm = arm;
 
-        addRequirements(m_drive);
-        addRequirements(m_roller);
-        addRequirements(m_arm);
-    }
+    timer = new Timer();
 
-    @Override
+    addRequirements(m_drive);
+    addRequirements(m_roller);
+    addRequirements(m_arm);
+  }
+
+  @Override
   public void initialize() {
     // start timer, uses restart to clear the timer as well in case this command has
     // already been run before
@@ -58,33 +61,32 @@ public class SimpleCoralAuto extends Command {
   public void execute() {
     /**
      * We always want to hold the arm up duirng the auto to ensure the rollers
-     */ 
+     */
     m_arm.runArm(ArmConstants.ARM_HOLD_UP);
 
     /**
-     * While this timer is less than drive_seconds, the robot will obey the command inside
+     * While this timer is less than drive_seconds, the robot will obey the command
+     * inside
      */
-    if(timer.get() < drive_seconds)
-    {
-        m_drive.driveArcade(0.3, 0.0,false);
+    if (timer.get() < drive_seconds) {
+      m_drive.driveArcade(0.3, 0.0, false);
     }
     /**
      * Once the timer is greater than drive_seconds but less than exjest seconds,
      * the code inside will run, here we stop the drivetrain and exjest the coral.
      */
-    else if(timer.get() > drive_seconds && timer.get() < exjest_seconds)
-    {
-        m_drive.driveArcade(0.0, 0.0,false);
-        m_roller.runRoller(RollerConstants.ROLLER_CORAL_OUT);
-        m_arm.runArm(0.01);
+    else if (timer.get() > drive_seconds && timer.get() < exjest_seconds) {
+      m_drive.driveArcade(0.0, 0.0, false);
+      m_roller.runRoller(RollerConstants.ROLLER_CORAL_OUT);
     }
 
-    else if (timer.get()<armOutSeconds && timer.get()>exjest_seconds){
-      m_arm.runArm(0.1);
+    else if (timer.get() > exjest_seconds && timer.get() < armInSeconds) {
+      m_arm.runArm(0.2);
     }
 
-    else if (timer.get()>armOutSeconds && timer.get()<armInSeconds){
-      m_arm.runArm(ArmConstants.ARM_SPEED_UP+0.1);
+    else if (timer.get() > armOutSeconds && timer.get() < finalTime) {
+      m_roller.runRoller(0);
+      m_arm.runArm(ArmConstants.ARM_SPEED_UP + 0.1);
     }
   }
 
@@ -104,6 +106,6 @@ public class SimpleCoralAuto extends Command {
   public boolean isFinished() {
     // check if timer exceeds seconds, when it has this will return true indicating
     // this command is finished
-    return timer.get() >= armInSeconds;
+    return timer.get() >= finalTime;
   }
 }

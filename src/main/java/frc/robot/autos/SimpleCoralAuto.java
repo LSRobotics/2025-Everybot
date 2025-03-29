@@ -2,6 +2,9 @@ package frc.robot.autos;
 
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.Constants.ArmConstants;
 import frc.robot.Constants.RollerConstants;
 import frc.robot.subsystems.ArmSubsystem;
@@ -17,7 +20,7 @@ public class SimpleCoralAuto extends Command {
   private double exjest_seconds = 5.25; // 0.75 seconds
   private double armOutSeconds = 5.26; // 1 second
   private double armInSeconds = 6.1; // 0.6 seconds
-  private double finalTime = 6.8;
+  private double finalTime = 7;
 
   /**
    * This auto will have the robot drive forwards, stop, then drop the coral into
@@ -75,13 +78,15 @@ public class SimpleCoralAuto extends Command {
      * Once the timer is greater than drive_seconds but less than exjest seconds,
      * the code inside will run, here we stop the drivetrain and exjest the coral.
      */
-    else if (timer.get() > drive_seconds && timer.get() < exjest_seconds) {
+    // else if (timer.get() > drive_seconds && timer.get() < exjest_seconds) {
+    //   m_drive.driveArcade(0.0, 0.0, false);
+    //   m_roller.runRoller(RollerConstants.ROLLER_CORAL_OUT);
+    // }
+
+    else if (timer.get() > drive_seconds && timer.get() < armInSeconds) {
       m_drive.driveArcade(0.0, 0.0, false);
       m_roller.runRoller(RollerConstants.ROLLER_CORAL_OUT);
-    }
-
-    else if (timer.get() > exjest_seconds && timer.get() < armInSeconds) {
-      m_arm.runArm(0.2);
+      new WaitCommand(0.05).andThen(new InstantCommand(() -> m_arm.runArm(0.2))).schedule();
     }
 
     else if (timer.get() > armOutSeconds && timer.get() < finalTime) {

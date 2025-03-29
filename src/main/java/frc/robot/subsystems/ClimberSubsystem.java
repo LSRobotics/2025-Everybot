@@ -53,7 +53,7 @@ public class ClimberSubsystem extends SubsystemBase {
         if (limitSwitch.get()==false){isCage = () -> true;}
         if (isCage.getAsBoolean()==true){m_leds.set(0.75);}
         else{
-            m_leds.set(0.69);
+            m_leds.set(0.67);
         }
     }
 

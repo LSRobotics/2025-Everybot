@@ -37,7 +37,7 @@ public class ArmSubsystem extends SubsystemBase {
     armConfig.idleMode(IdleMode.kBrake);
     armMotor.configure(armConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
-    armMotor.set(ArmConstants.ARM_HOLD_UP);
+    armMotor.set(ArmConstants.ARM_HOLD_UP-0.01);
     }
 
     @Override

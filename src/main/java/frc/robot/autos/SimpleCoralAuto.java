@@ -13,8 +13,10 @@ public class SimpleCoralAuto extends Command {
     private RollerSubsystem m_roller;
     private ArmSubsystem m_arm;
     private Timer timer;
-    private double drive_seconds = 3.25;
-    private double exjest_seconds = 4.5;
+    private double drive_seconds = 4.5; // 4.5 seconds
+    private double exjest_seconds = 5.25; // 0.15 seconds
+    private double armOutSeconds = 5.4; // 1 second
+    private double armInSeconds = 6; // 0.6 seconds
 
     /**
      * This auto will have the robot drive forwards, stop, then drop the coral into L1
@@ -74,6 +76,15 @@ public class SimpleCoralAuto extends Command {
     {
         m_drive.driveArcade(0.0, 0.0,false);
         m_roller.runRoller(RollerConstants.ROLLER_CORAL_OUT);
+        m_arm.runArm(0.01);
+    }
+
+    else if (timer.get()<armOutSeconds && timer.get()>exjest_seconds){
+      m_arm.runArm(0.1);
+    }
+
+    else if (timer.get()>armOutSeconds && timer.get()<armInSeconds){
+      m_arm.runArm(ArmConstants.ARM_SPEED_UP+0.1);
     }
   }
 
@@ -83,6 +94,7 @@ public class SimpleCoralAuto extends Command {
     // stop drive motors
     m_drive.driveArcade(0.0, 0.0, false);
     m_roller.runRoller(0);
+    m_arm.runArm(ArmConstants.ARM_HOLD_UP);
     timer.stop();
   }
 
@@ -92,6 +104,6 @@ public class SimpleCoralAuto extends Command {
   public boolean isFinished() {
     // check if timer exceeds seconds, when it has this will return true indicating
     // this command is finished
-    return timer.get() >= exjest_seconds;
+    return timer.get() >= armInSeconds;
   }
 }

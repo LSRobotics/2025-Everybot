@@ -143,8 +143,8 @@ public class RobotContainer {
      * the direction of this will be different depending on how your winch is wound
      */
     
-    m_operatorController.pov(0).whileTrue(new ClimberUpCommand(m_climber));
-    m_operatorController.pov(180).whileTrue(new ClimberDownCommand(m_climber));
+    m_operatorController.pov(0).whileTrue(new ClimberDownCommand(m_climber));
+    m_operatorController.pov(180).whileTrue(new ClimberUpCommand(m_climber));
   }
 
   /**

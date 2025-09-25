@@ -124,7 +124,7 @@ public class RobotContainer {
 
     /**
      * The arm will be passively held up or down after this is used,
-     * make sure not to run the arm too long or it may get upset!
+     * make sure not to run the arm too long or it may get upset.
      */
     m_operatorController.leftBumper().whileTrue(new ArmUpCommand(m_arm));
     m_operatorController.leftTrigger(.2).whileTrue(new ArmDownCommand(m_arm));

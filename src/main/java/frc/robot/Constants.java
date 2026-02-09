@@ -39,6 +39,7 @@ public final class Constants {
     public static final double ROLLER_ALGAE_IN = -0.8;
     public static final double ROLLER_ALGAE_OUT = 0.4;
     public static final double ROLLER_CORAL_STACK = -1;
+    public static final double ROLLER_STOP = 0;
   }
 
   public static final class ArmConstants {
@@ -55,7 +56,7 @@ public final class Constants {
     public static final int CLIMBER_MOTOR_ID = 7;
     public static final int CLIMBER_MOTOR_CURRENT_LIMIT = 60;
     public static final double CLIMBER_MOTOR_VOLTAGE_COMP = 12;
-    public static final double CLIMBER_SPEED_DOWN = -0.5;
+    public static final double CLIMBER_SPEED_DOWN = -1d;
     public static final double CLIMBER_SPEED_UP = 0.5;
     public static final int CLIMBER_FORWARD_LIMIT = 0;
     public static final int CLIMBER_REVERSE_LIMIT = -90;

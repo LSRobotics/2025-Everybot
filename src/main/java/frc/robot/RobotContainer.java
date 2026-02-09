@@ -110,17 +110,22 @@ public class RobotContainer {
         () -> -m_driverController.getRightX() * DriveConstants.SLOW_MODE_TURN,
         () -> true));
 
-    m_driverController.pov(0).whileTrue(new DriveCommand(m_drive, ()->-DriveConstants.D_PAD_SPEED,  ()->0.0, () -> false));
-    m_driverController.pov(180).whileTrue(new DriveCommand(m_drive, ()->DriveConstants.D_PAD_SPEED,  ()->0.0, () -> false));
+    m_driverController.pov(180).whileTrue(new DriveCommand(m_drive, ()->-DriveConstants.D_PAD_SPEED,  ()->0.0, () -> false));
+    m_driverController.pov(0).whileTrue(new DriveCommand(m_drive, ()->DriveConstants.D_PAD_SPEED,  ()->0.0, () -> false));
 
     /**
      * Here we declare all of our operator commands, these commands could have been
      * written in a more compact manner but are left verbose so the intent is clear.
      */
     m_operatorController.rightBumper().whileTrue(new AlgieInCommand(m_roller));
+    m_driverController.a().whileTrue(new AlgieInCommand(m_roller));
+    m_driverController.b().whileTrue(new AlgieOutCommand(m_roller));
+
     
     // Here we use a trigger as a button when it is pushed past a certain threshold
     m_operatorController.rightTrigger(.2).whileTrue(new AlgieOutCommand(m_roller));
+    m_operatorController.rightTrigger(.2).whileTrue(new AlgieOutCommand(m_roller));
+
 
     /**
      * The arm will be passively held up or down after this is used,
@@ -129,6 +134,9 @@ public class RobotContainer {
     m_operatorController.leftBumper().whileTrue(new ArmUpCommand(m_arm));
     m_operatorController.leftTrigger(.2).whileTrue(new ArmDownCommand(m_arm));
 
+    m_driverController.rightBumper().whileTrue(new ArmUpCommand(m_arm));
+    m_driverController.rightTrigger(.2).whileTrue(new ArmDownCommand(m_arm));
+
     /**
      * Used to score coral, the stack command is for when there is already coral
      * in L1 where you are trying to score. The numbers may need to be tuned, 
@@ -136,6 +144,8 @@ public class RobotContainer {
      */
     m_operatorController.x().whileTrue(new CoralOutCommand(m_roller));
     m_operatorController.y().whileTrue(new CoralStackCommand(m_roller));
+    m_driverController.x().whileTrue(new CoralOutCommand(m_roller));
+    m_driverController.y().whileTrue(new CoralStackCommand(m_roller));
 
     
     /**

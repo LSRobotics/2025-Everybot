@@ -18,32 +18,34 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class ClimberSubsystem extends SubsystemBase {
 
-    private final SparkMax climbMotor;
+     private final SparkMax climbMotor;
     /**
      * This subsytem that controls the climber.
      */
-    public ClimberSubsystem () {
+    //SparkMax climbMotor;
+    public ClimberSubsystem() {
 
+        climbMotor = new SparkMax(ClimberConstants.CLIMBER_MOTOR_ID, MotorType.kBrushless);
 
-    climbMotor = new SparkMax(ClimberConstants.CLIMBER_MOTOR_ID, MotorType.kBrushless);
+        climbMotor.setCANTimeout(250);
 
-    climbMotor.setCANTimeout(250);
-
-
-    SparkMaxConfig climbConfig = new SparkMaxConfig();
-    climbConfig.voltageCompensation(ClimberConstants.CLIMBER_MOTOR_VOLTAGE_COMP);
-    climbConfig.smartCurrentLimit(ClimberConstants.CLIMBER_MOTOR_CURRENT_LIMIT);
-    climbConfig.idleMode(IdleMode.kBrake);
-    climbConfig.apply(new SoftLimitConfig().forwardSoftLimit(ClimberConstants.CLIMBER_FORWARD_LIMIT).forwardSoftLimitEnabled(true).reverseSoftLimit(ClimberConstants.CLIMBER_REVERSE_LIMIT).reverseSoftLimitEnabled(true));
-    climbMotor.configure(climbConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        SparkMaxConfig climbConfig = new SparkMaxConfig();
+        climbConfig.voltageCompensation(ClimberConstants.CLIMBER_MOTOR_VOLTAGE_COMP);
+        climbConfig.smartCurrentLimit(ClimberConstants.CLIMBER_MOTOR_CURRENT_LIMIT);
+        climbConfig.idleMode(IdleMode.kBrake);
+        climbMotor.configure(climbConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
     @Override
     public void periodic() {
+        SmartDashboard.putNumber("Climber Current", climbMotor.getOutputCurrent());
+        SmartDashboard.putNumber("Climber bus volatge", climbMotor.getBusVoltage());
+        SmartDashboard.putNumber("Climber duty cycle", climbMotor.getAppliedOutput());
+
 
     }
 
-    public void runClimber(double speed){
+    public void runClimber(double speed) {
         climbMotor.set(speed);
     }
 
